@@ -73,7 +73,43 @@ def test_hungarian_translation_complete() -> None:
         ), key
 
 
-def test_brand_images_present() -> None:
-    """Brand images ship with the integration."""
-    for name in ("icon.png", "icon@2x.png", "logo.png", "logo@2x.png"):
-        assert (COMPONENT / "brand" / name).is_file(), name
+PNG_CHUNKS = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND"}
+
+
+def _png_info(path: Path) -> tuple[int, int, set[bytes]]:
+    """Return width, height and chunk types of a PNG file."""
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", path.name
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    types, pos = set(), 8
+    while pos < len(data):
+        length = int.from_bytes(data[pos : pos + 4], "big")
+        types.add(data[pos + 4 : pos + 8])
+        pos += 12 + length
+    return width, height, types
+
+
+def test_brand_images() -> None:
+    """Brand images ship with the integration, sized right, without metadata."""
+    brand = COMPONENT / "brand"
+    for name, size in (
+        ("icon.png", 256),
+        ("icon@2x.png", 512),
+        ("dark_icon.png", 256),
+        ("dark_icon@2x.png", 512),
+    ):
+        width, height, types = _png_info(brand / name)
+        assert (width, height) == (size, size), name
+        assert types <= PNG_CHUNKS, name
+    # Home Assistant serves dark_logo -> dark_icon before logo, so dark_logo
+    # must exist to keep the wordmark on the dark theme.
+    for name, height in (
+        ("logo.png", 128),
+        ("logo@2x.png", 256),
+        ("dark_logo.png", 128),
+        ("dark_logo@2x.png", 256),
+    ):
+        _width, actual, types = _png_info(brand / name)
+        assert actual == height, name
+        assert types <= PNG_CHUNKS, name
