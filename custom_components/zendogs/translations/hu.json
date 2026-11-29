@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ZenDogs-fiók csatlakoztatása",
+        "description": "Másold be a személyes hozzáférési tokent, amelyet a ZenDogs ügyfélszolgálatától kaptál (`zdpat_` kezdetű). A Home Assistant a Központ és a hőmérők adatait mutatja. Riasztást nem küld: a riasztások továbbra is a ZenDogs appban érkeznek.",
+        "data": {
+          "api_token": "Hozzáférési token"
+        },
+        "data_description": {
+          "api_token": "A ZenDogs ügyfélszolgálata hozza létre. Úgy vigyázz rá, mint egy jelszóra."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Haladó",
+            "data": {
+              "base_url": "API-cím"
+            },
+            "data_description": {
+              "base_url": "Hagyd az alapértéken, hacsak a ZenDogs ügyfélszolgálata mást nem kér."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "ZenDogs újrahitelesítés",
+        "description": "A(z) {name} hozzáférési tokenje már nem érvényes (visszavonták vagy lecserélték). Kérj új tokent ugyanahhoz a fiókhoz a ZenDogs ügyfélszolgálatától, és másold be ide.",
+        "data": {
+          "api_token": "Hozzáférési token"
+        },
+        "data_description": {
+          "api_token": "A ZenDogs ügyfélszolgálata hozza létre. Úgy vigyázz rá, mint egy jelszóra."
+        }
+      },
+      "reconfigure": {
+        "title": "ZenDogs újrakonfigurálás",
+        "description": "Másolj be egy új hozzáférési tokent ugyanahhoz a ZenDogs-fiókhoz.",
+        "data": {
+          "api_token": "Hozzáférési token"
+        },
+        "data_description": {
+          "api_token": "A ZenDogs ügyfélszolgálata hozza létre. Úgy vigyázz rá, mint egy jelszóra."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Haladó",
+            "data": {
+              "base_url": "API-cím"
+            },
+            "data_description": {
+              "base_url": "Hagyd az alapértéken, hacsak a ZenDogs ügyfélszolgálata mást nem kér."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A hozzáférési token érvénytelen, vagy visszavonták.",
+      "cannot_connect": "A ZenDogs szolgáltatás nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra később.",
+      "hibernated": "A ZenDogs-előfizetésed szüneteltetve van, ezért az integráció nem érhető el. Az előfizetés folytatása után újra működik.",
+      "unknown": "Váratlan hiba történt.",
+      "invalid_url": "Adj meg egy https:// kezdetű címet."
+    },
+    "abort": {
+      "already_configured": "Ez a ZenDogs-fiók már be van állítva.",
+      "reauth_successful": "Az újrahitelesítés sikerült.",
+      "reconfigure_successful": "Az újrakonfigurálás sikerült.",
+      "wrong_account": "Ez a token egy másik ZenDogs-fiókhoz tartozik."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "dog_in_car": {
+        "name": "Kutya az autóban",
+        "state_attributes": {
+          "notification_type": {
+            "name": "Értesítési mód",
+            "state": {
+              "always": "Mindig",
+              "in_car_only": "Csak ha a kutya a kocsiban van",
+              "none": "Kikapcsolva"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_seen": {
+        "name": "Utolsó jelentkezés"
+      }
+    },
+    "switch": {
+      "dog_in_car": {
+        "name": "Kutya az autóban",
+        "state_attributes": {
+          "notification_type": {
+            "name": "Értesítési mód",
+            "state": {
+              "always": "Mindig",
+              "in_car_only": "Csak ha a kutya a kocsiban van",
+              "none": "Kikapcsolva"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "A ZenDogs elutasította a hozzáférési tokent. Hitelesítsd újra az integrációt egy új tokennel."
+    },
+    "hibernated": {
+      "message": "A ZenDogs-előfizetés szüneteltetve van."
+    },
+    "rate_limited": {
+      "message": "Túl sok kérés ment a ZenDogs szolgáltatás felé. Próbáld újra egy perc múlva."
+    },
+    "api_unavailable": {
+      "message": "A ZenDogs integrációs felülete most nem érhető el."
+    },
+    "update_failed": {
+      "message": "Hiba a ZenDogs szolgáltatással való kommunikációban: {error}"
+    },
+    "scope_required": {
+      "message": "Ezzel a tokennel csak olvasni lehet. Kérj a ZenDogs ügyfélszolgálatától olyan tokent, amely a „Kutya az autóban” beállítást is módosíthatja."
+    },
+    "hub_not_found": {
+      "message": "A ZenDogs már nem ismeri ezt a Központot."
+    },
+    "hub_no_state": {
+      "message": "A Központ még nem küldött adatot, ezért a kapcsoló most nem állítható."
+    }
+  },
+  "issues": {
+    "hibernated": {
+      "title": "ZenDogs-előfizetés szüneteltetve",
+      "description": "A(z) {entry_title} mögötti ZenDogs-előfizetés szüneteltetve van, ezért a Home Assistant nem kap adatot. Az előfizetés folytatása után az integráció magától újra működik."
+    }
+  }
+}

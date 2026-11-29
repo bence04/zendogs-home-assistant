@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "dog_in_car": {
+        "default": "mdi:dog-side-off",
+        "state": {
+          "on": "mdi:dog-side"
+        }
+      }
+    },
+    "switch": {
+      "dog_in_car": {
+        "default": "mdi:dog-side-off",
+        "state": {
+          "on": "mdi:dog-side"
+        }
+      }
+    }
+  }
+}

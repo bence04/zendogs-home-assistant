@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your ZenDogs account",
+        "description": "Paste the personal access token you received from ZenDogs support (it starts with `zdpat_`). Home Assistant shows the readings of your hub and thermometers. It is not an alert channel: alerts keep coming from the ZenDogs app.",
+        "data": {
+          "api_token": "Access token"
+        },
+        "data_description": {
+          "api_token": "Created by ZenDogs support. Treat it like a password."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "base_url": "API URL"
+            },
+            "data_description": {
+              "base_url": "Leave the default unless ZenDogs support asks you to change it."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate ZenDogs",
+        "description": "The access token of {name} is no longer accepted (it was revoked or replaced). Ask ZenDogs support for a new token for the same account and paste it here.",
+        "data": {
+          "api_token": "Access token"
+        },
+        "data_description": {
+          "api_token": "Created by ZenDogs support. Treat it like a password."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure ZenDogs",
+        "description": "Paste a new access token for the same ZenDogs account.",
+        "data": {
+          "api_token": "Access token"
+        },
+        "data_description": {
+          "api_token": "Created by ZenDogs support. Treat it like a password."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "base_url": "API URL"
+            },
+            "data_description": {
+              "base_url": "Leave the default unless ZenDogs support asks you to change it."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The access token is invalid or has been revoked.",
+      "cannot_connect": "Cannot reach the ZenDogs service. Check the connection and try again later.",
+      "hibernated": "Your ZenDogs subscription is paused, so the integration is not available. It works again once the subscription is resumed.",
+      "unknown": "Unexpected error.",
+      "invalid_url": "Enter an address that starts with https://."
+    },
+    "abort": {
+      "already_configured": "This ZenDogs account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "Re-configuration was successful.",
+      "wrong_account": "This token belongs to a different ZenDogs account."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "dog_in_car": {
+        "name": "Dog in car",
+        "state_attributes": {
+          "notification_type": {
+            "name": "Notification mode",
+            "state": {
+              "always": "Always",
+              "in_car_only": "Only when the dog is in the car",
+              "none": "Off"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_seen": {
+        "name": "Last seen"
+      }
+    },
+    "switch": {
+      "dog_in_car": {
+        "name": "Dog in car",
+        "state_attributes": {
+          "notification_type": {
+            "name": "Notification mode",
+            "state": {
+              "always": "Always",
+              "in_car_only": "Only when the dog is in the car",
+              "none": "Off"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "ZenDogs rejected the access token. Re-authenticate the integration with a new token."
+    },
+    "hibernated": {
+      "message": "The ZenDogs subscription is paused."
+    },
+    "rate_limited": {
+      "message": "Too many requests to ZenDogs. Try again in a minute."
+    },
+    "api_unavailable": {
+      "message": "The ZenDogs integrations API is not available right now."
+    },
+    "update_failed": {
+      "message": "Error communicating with ZenDogs: {error}"
+    },
+    "scope_required": {
+      "message": "This access token can only read data. Ask ZenDogs support for a token that may also change the dog-in-car setting."
+    },
+    "hub_not_found": {
+      "message": "ZenDogs no longer knows this hub."
+    },
+    "hub_no_state": {
+      "message": "The hub has not sent any data yet, so this switch cannot be changed right now."
+    }
+  },
+  "issues": {
+    "hibernated": {
+      "title": "ZenDogs subscription paused",
+      "description": "The ZenDogs subscription behind {entry_title} is paused, so Home Assistant receives no data. The integration starts working again by itself once the subscription is resumed."
+    }
+  }
+}

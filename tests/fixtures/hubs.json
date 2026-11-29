@@ -1,0 +1,63 @@
+{
+  "hubs": [
+    {
+      "schemaVersion": 1,
+      "hubId": "hub-test-1",
+      "name": "Teszt Központ",
+      "isOnline": true,
+      "lastSeenAt": "2026-01-15T10:00:00.000Z",
+      "offlineSince": null,
+      "temp": 23.1,
+      "humidity": 48,
+      "tempSource": "sensor",
+      "envUpdatedAt": "2026-01-15T10:00:00.000Z",
+      "hubTemp": 24.5,
+      "hubHumidity": null,
+      "battery": 87,
+      "charging": true,
+      "dogInCar": true,
+      "notificationType": "in_car_only",
+      "sensors": [
+        {
+          "sensorId": "sensor-test-1",
+          "name": "Teszt hőmérő",
+          "isOnline": true,
+          "lastSeenAt": "2026-01-15T09:59:30.000Z",
+          "offlineSince": null,
+          "temp": 23.1,
+          "humidity": 48,
+          "battery": 95
+        },
+        {
+          "sensorId": "sensor-test-2",
+          "name": "Teszt hőmérő 2",
+          "isOnline": false,
+          "lastSeenAt": "2026-01-14T08:00:00.000Z",
+          "offlineSince": "2026-01-14T08:10:00.000Z",
+          "temp": 19.0,
+          "humidity": 55,
+          "battery": null
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "hubId": "hub-test-2",
+      "name": "Második Teszt Központ",
+      "isOnline": false,
+      "lastSeenAt": "2026-01-14T07:00:00.000Z",
+      "offlineSince": "2026-01-14T07:10:00.000Z",
+      "temp": null,
+      "humidity": null,
+      "tempSource": null,
+      "envUpdatedAt": null,
+      "hubTemp": 8.5,
+      "hubHumidity": 70,
+      "battery": 50,
+      "charging": null,
+      "dogInCar": false,
+      "notificationType": "always",
+      "sensors": []
+    }
+  ]
+}
