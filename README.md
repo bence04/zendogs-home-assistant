@@ -1,6 +1,6 @@
 # ZenDogs for Home Assistant
 
-Shows the readings of your ZenDogs hub (Központ) and its thermometers in Home
+Shows the readings of your ZenDogs Központ (hub) and its thermometers in Home
 Assistant, and lets you read or set the "dog in car" flag.
 
 > **Home Assistant is not an alert channel for ZenDogs.** Alerts about your dog
@@ -13,7 +13,9 @@ Assistant, and lets you read or set the "dog in car" flag.
 
 ## What you need
 
-- A ZenDogs account with an active subscription and at least one hub.
+- A ZenDogs account with an active subscription and at least one hub. Every
+  package works (Care and Care Prémium); while the subscription is paused,
+  ZenDogs shares no data (see [Troubleshooting](#troubleshooting)).
 - A **personal access token** (it starts with `zdpat_`). Ask ZenDogs support
   for one; it belongs to your account only and can be revoked at any time.
 - Home Assistant 2026.2 or newer.
@@ -76,15 +78,16 @@ appear in or disappear from Home Assistant within a minute.
 - A reading is **unavailable** while its device is offline or when ZenDogs does
   not know the value. Unknown values are never shown as 0.
 - Values are as fresh as in the ZenDogs app: with Care they update every
-  5 minutes, with Care Prémium as often as set in the app. Home Assistant asks
-  ZenDogs every 60 seconds.
+  5 minutes, with Care Prémium at the interval set in the app (1–15 minutes).
+  Home Assistant asks ZenDogs every 60 seconds.
 - No location data is read.
 
 ### Dog in car
 
-- If your token may change it, the flag is a **switch**; otherwise it is a
-  read-only **binary sensor**. Ask ZenDogs support if you need the switch; after
-  you enter the new token the integration swaps the entity by itself.
+- If your token has the `dog_in_car` scope, the flag is a writable **switch**;
+  without it, the flag is a read-only **binary sensor**. Ask ZenDogs support if
+  you need the switch; after you enter the new token the integration swaps the
+  entity by itself.
 - The flag only changes alerting when the hub's notification mode is **"Only
   when the dog is in the car"**. The entity attribute `notification_type` shows
   the mode: `always`, `in_car_only` or `none`.
@@ -100,8 +103,9 @@ appear in or disappear from Home Assistant within a minute.
 ## Troubleshooting
 
 - **Repair notice "ZenDogs subscription paused"**: while the subscription is
-  paused, ZenDogs shares no data. The integration starts working again by
-  itself once the subscription is resumed.
+  paused, ZenDogs refuses the integration's requests (HTTP 403) and shares no
+  data. The integration starts working again by itself once the subscription
+  is resumed.
 - **All entities unavailable**: ZenDogs could not be reached, or the
   rate limit was hit (the integration then waits as long as ZenDogs asks).
 - **Diagnostics**: Settings → Devices & services → ZenDogs → ⋮ → Download
@@ -127,7 +131,10 @@ also runs them against 2026.2.3 on Python 3.13, the oldest supported release.
 
 A ZenDogs integráció a Home Assistantban megmutatja a Központ és a hőmérők
 adatait (hőmérséklet, páratartalom, akkumulátor, töltés, kapcsolat, utolsó
-jelentkezés), és ha a tokened engedi, a „Kutya az autóban” kapcsolót is.
+jelentkezés), valamint a „Kutya az autóban” beállítást. Minden aktív
+csomaggal (Care, Care Prémium) működik. Az adatok ugyanolyan frissek, mint az
+appban: Care csomagban 5 percenként, Care Prémium csomagban az appban
+beállított időközönként (1–15 perc) frissülnek.
 
 **A Home Assistant nem riasztási csatorna.** A riasztásokat továbbra is a
 ZenDogs app küldi. Ha a Home Assistant vagy az integráció leáll, a
@@ -147,13 +154,17 @@ Kézi telepítés: a `custom_components/zendogs` mappát másold a Home Assistan
 konfigurációs mappáján belüli `custom_components` mappába, majd indítsd újra a
 Home Assistantot.
 
-**Kutya az autóban**: a riasztásokat csak akkor befolyásolja, ha a Központ
-értesítési módja „Csak ha a kutya a kocsiban van”. Ha Home Assistantból
-kikapcsolod, a ZenDogs figyelmeztetést küld a telefonodra.
+**Kutya az autóban**: ha a tokened `dog_in_car` jogosultsággal rendelkezik,
+állítható kapcsolóként jelenik meg, enélkül csak olvasható bináris
+érzékelőként. A riasztásokat csak akkor befolyásolja, ha a Központ riasztási
+módja „Csak ha a kutya az autóban van”. Ha Home Assistantból kikapcsolod, a
+ZenDogs figyelmeztetést küld a telefonodra.
 
-Ha az előfizetésed szünetel, az integráció nem kap adatot; az előfizetés
-folytatása után magától újra működik. Ha már nem használod az integrációt,
-töröld, és kérd a ZenDogs ügyfélszolgálatától a token visszavonását.
+Ha az előfizetésed szüneteltetve van, a ZenDogs nem ad adatot az
+integrációnak, és a Home Assistant „ZenDogs-előfizetés szüneteltetve”
+javítási értesítést mutat; az előfizetés folytatása után az integráció
+magától újra működik. Ha már nem használod az integrációt, töröld, és kérd a
+ZenDogs ügyfélszolgálatától a token visszavonását.
 
 ## License
 
