@@ -74,10 +74,10 @@
         "name": "Kutya az autóban",
         "state_attributes": {
           "notification_type": {
-            "name": "Értesítési mód",
+            "name": "Riasztási mód",
             "state": {
               "always": "Mindig",
-              "in_car_only": "Csak ha a kutya a kocsiban van",
+              "in_car_only": "Csak ha a kutya az autóban van",
               "none": "Kikapcsolva"
             }
           }
@@ -94,10 +94,10 @@
         "name": "Kutya az autóban",
         "state_attributes": {
           "notification_type": {
-            "name": "Értesítési mód",
+            "name": "Riasztási mód",
             "state": {
               "always": "Mindig",
-              "in_car_only": "Csak ha a kutya a kocsiban van",
+              "in_car_only": "Csak ha a kutya az autóban van",
               "none": "Kikapcsolva"
             }
           }
